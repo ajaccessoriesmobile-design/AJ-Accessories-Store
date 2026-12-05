@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f9ff">
+  <meta name="description" content="Discover thoughtfully selected mobile accessories at AJ Accessories. Accessories that complete your style.">
+  <title>AJ Accessories — Accessories that complete your style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement">
+    <p id="announcement-copy">Everyday tech, thoughtfully considered <span>— meet the AJ collection</span></p>
+    <a href="#featured">Explore the collection <span aria-hidden="true">→</span></a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-main container">
+      <button class="icon-button menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="#home" aria-label="AJ Accessories home">
+        <span class="brand-mark">AJ<span>.</span></span>
+        <span class="brand-name">ACCESSORIES</span>
+      </a>
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#featured">Shop</a>
+        <a class="nav-link" href="#categories">Categories</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#founder">Founder</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="search-form" role="search">
+          <label class="sr-only" for="product-search">Search products</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="product-search" type="search" placeholder="Search..." autocomplete="off">
+        </form>
+        <button class="icon-button account-button" id="account-button" type="button" aria-label="Sign in to your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"/></svg>
+        </button>
+        <button class="orders-button" id="orders-button" type="button" aria-label="View my orders">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z"/><path d="M9 4.5v-2h6v2M8.5 10h7M8.5 14h7"/></svg>
+          <span>Orders</span>
+        </button>
+        <a class="admin-shortcut" href="admin.html" aria-label="Admin sign in" title="Admin sign in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
+          <span>Admin</span>
+        </a>
+        <button class="cart-button" type="button" aria-label="Open shopping bag, 0 items" aria-controls="cart-panel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l1.2 12H4.3L5.5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="cart-label">Bag</span>
+          <span class="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE EVERYDAY, ELEVATED</p>
+        <h1 id="hero-title"><span class="hero-title-base" id="hero-title-main">A better kind of</span><br><span id="hero-title-accent">phone accessory.</span></h1>
+        <p class="hero-description" id="hero-description">Thoughtful details. Everyday essentials. Find the little things that make your phone feel a little more like you.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#featured">Shop the collection <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#categories">Explore categories <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <span>Small details. <strong>Big difference.</strong></span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A phone styled with modern accessories" fetchpriority="high">
+          <div class="hero-image-shade"></div>
+          <div class="hero-image-caption"><span>THE DAILY EDIT</span><span>01 / 05</span></div>
+        </div>
+        <div class="floating-note"><span class="floating-sparkle">✳</span><span>Made for<br><strong>your everyday</strong></span></div>
+        <span class="hero-orbit orbit-one" aria-hidden="true"></span>
+        <span class="hero-orbit orbit-two" aria-hidden="true"></span>
+      </div>
+      <div class="hero-bottom">
+        <span>Curated essentials for every day</span>
+        <span class="hero-bottom-rule"></span>
+        <span>Scroll to discover <span aria-hidden="true">↓</span></span>
+      </div>
+    </section>
+
+    <section class="benefit-strip" aria-label="Shopping benefits">
+      <div class="container benefit-items">
+        <p><span aria-hidden="true">✧</span> Thoughtfully selected</p>
+        <p><span aria-hidden="true">↗</span> Everyday essentials</p>
+        <p><span aria-hidden="true">♡</span> A little more you</p>
+      </div>
+    </section>
+
+    <section class="section categories-section container" id="categories">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FIND YOUR EVERYDAY</p>
+          <h2>Shop by <span>category</span></h2>
+        </div>
+        <a class="text-link" href="#featured">View all products <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="category-grid" id="category-grid">
+        <a class="category-card category-large" href="#featured" data-category-link="Phone Cases">
+          <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy">
+          <span class="category-number">01</span><span class="category-info"><span>Phone Cases</span><span class="category-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="category-card" href="#featured" data-category-link="Chargers">
+          <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="" loading="lazy">
+          <span class="category-number">02</span><span class="category-info"><span>Chargers</span><span class="category-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="category-card" href="#featured" data-category-link="Earphones">
+          <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="" loading="lazy">
+          <span class="category-number">03</span><span class="category-info"><span>Earphones</span><span class="category-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="category-card" href="#featured" data-category-link="Screen Protectors">
+          <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="" loading="lazy">
+          <span class="category-number">04</span><span class="category-info"><span>Screen Protectors</span><span class="category-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="category-card" href="#featured" data-category-link="Power Banks">
+          <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="" loading="lazy">
+          <span class="category-number">05</span><span class="category-info"><span>Power Banks</span><span class="category-arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section featured-section" id="featured">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A FEW GOOD THINGS</p>
+            <h2>Picked for <span>your pocket</span></h2>
+          </div>
+          <a class="text-link" href="#categories">Browse all categories <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="product-toolbar">
+          <p class="product-intro" id="store-data-status">The everyday upgrades you’ll reach for again and again.</p>
+          <div class="filter-row" role="group" aria-label="Filter products by category">
+            <button class="filter-chip is-selected" type="button" data-filter="All" aria-pressed="true">All</button>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <article class="product-card" data-product-id="a24b6a5a-a801-4fe9-8aa4-46167f073c01" data-category="Phone Cases" data-name="Everyday Clear Case">
+            <div class="product-image">
+              <span class="product-badge">SAMPLE PRODUCT</span>
+              <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&amp;fit=crop&amp;w=750&amp;q=80" alt="Phone accessory, illustrative sample product image" loading="lazy">
+              <button class="quick-add" type="button" data-add-product="Everyday Clear Case" disabled>Unavailable <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-details"><div><p class="product-category">PHONE CASES</p><h3>Everyday Clear Case</h3></div><p class="product-price">Price coming soon</p></div>
+          </article>
+          <article class="product-card" data-product-id="a24b6a5a-a801-4fe9-8aa4-46167f073c02" data-category="Chargers" data-name="Compact USB-C Charger">
+            <div class="product-image">
+              <span class="product-badge badge-soft">SAMPLE PRODUCT</span>
+              <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&amp;fit=crop&amp;w=750&amp;q=80" alt="Charging accessory, illustrative sample product image" loading="lazy">
+              <button class="quick-add" type="button" data-add-product="Compact USB-C Charger" disabled>Unavailable <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-details"><div><p class="product-category">CHARGERS</p><h3>Compact USB-C Charger</h3></div><p class="product-price">Price coming soon</p></div>
+          </article>
+          <article class="product-card" data-product-id="a24b6a5a-a801-4fe9-8aa4-46167f073c03" data-category="Earphones" data-name="Studio Buds">
+            <div class="product-image">
+              <span class="product-badge badge-soft">SAMPLE PRODUCT</span>
+              <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&amp;fit=crop&amp;w=750&amp;q=80" alt="Wireless earbuds, placeholder product image" loading="lazy">
+              <button class="quick-add" type="button" data-add-product="Studio Buds" disabled>Unavailable <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-details"><div><p class="product-category">EARPHONES</p><h3>Studio Buds</h3></div><p class="product-price">Price coming soon</p></div>
+          </article>
+          <article class="product-card" data-product-id="a24b6a5a-a801-4fe9-8aa4-46167f073c04" data-category="Power Banks" data-name="Pocket Power Bank">
+            <div class="product-image">
+              <span class="product-badge badge-soft">SAMPLE PRODUCT</span>
+              <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&amp;fit=crop&amp;w=750&amp;q=80" alt="Portable power bank, placeholder product image" loading="lazy">
+              <button class="quick-add" type="button" data-add-product="Pocket Power Bank" disabled>Unavailable <span aria-hidden="true">+</span></button>
+            </div>
+            <div class="product-details"><div><p class="product-category">POWER BANKS</p><h3>Pocket Power Bank</h3></div><p class="product-price">Price coming soon</p></div>
+          </article>
+        </div>
+        <p class="no-results" id="no-results" hidden>No products match that search. Try another name or category.</p>
+        <p class="placeholder-note">Sample product names and images. Pricing will be added when confirmed.</p>
+      </div>
+    </section>
+
+    <section class="offer-section container">
+      <div class="offer-copy">
+        <p class="eyebrow">THE NEXT EVERYDAY ESSENTIAL</p>
+        <h2 id="offer-title">Thoughtful tech. Coming into focus.</h2>
+        <p id="offer-description">Explore a considered edit of mobile essentials, designed to bring a little more intention to your everyday.</p>
+        <a class="button button-light" href="#featured">Explore the edit <span aria-hidden="true">→</span></a>
+        <span class="offer-footnote">AJ Accessories · A collection in progress</span>
+      </div>
+      <div class="offer-art" aria-hidden="true">
+        <div class="offer-art-circle"></div>
+        <div class="offer-card"><span>AJ</span><span>THE EVERYDAY EDIT</span><strong>01</strong><span>COLLECTION IN FOCUS</span></div>
+        <span class="offer-spark offer-spark-one">✳</span><span class="offer-spark offer-spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="section about-section container" id="about">
+      <div class="about-heading">
+        <p class="eyebrow">THE AJ WAY</p>
+        <h2>Good things,<br><span>thoughtfully chosen.</span></h2>
+      </div>
+      <div class="about-copy">
+        <p class="about-lead">Your phone goes everywhere with you. The things around it should feel just as considered.</p>
+        <p>AJ Accessories is a curated starting point for the little essentials that make everyday life feel more personal. Explore our collection and find your kind of everyday.</p>
+        <a class="text-link" href="#categories">Get to know the collection <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="values-grid">
+        <article class="value-card"><span class="value-icon" aria-hidden="true">✧</span><h3>Thoughtful picks</h3><p>A focused edit of accessories for everyday use.</p></article>
+        <article class="value-card"><span class="value-icon" aria-hidden="true">◌</span><h3>Made for your day</h3><p>Useful little upgrades, for wherever you’re headed.</p></article>
+        <article class="value-card"><span class="value-icon" aria-hidden="true">♡</span><h3>Your style, your way</h3><p>Find details that feel like they belong to you.</p></article>
+      </div>
+    </section>
+
+    <section class="founder-page" id="founder" aria-labelledby="founder-title">
+      <div class="founder-hero">
+        <div class="container founder-hero-layout">
+          <div class="founder-intro">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE PERSON BEHIND THE PURPOSE</p>
+            <h2 id="founder-title"><span id="founder-name">Founder name</span></h2>
+            <div class="founder-title-lockup"><span>CEO &amp; FOUNDER</span><i aria-hidden="true"></i><span>AJ ACCESSORIES</span></div>
+            <p class="founder-edit-note">Founder information is managed by AJ Accessories.</p>
+            <label class="sr-only" for="founder-intro">Founder introduction</label>
+            <textarea class="founder-intro-field" id="founder-intro" rows="3" placeholder="Founder introduction not added yet." readonly></textarea>
+            <a class="button button-primary founder-story-link" href="#founder-story">Explore my story <span aria-hidden="true">↓</span></a>
+          </div>
+
+          <div class="founder-portrait-column">
+            <div class="portrait-stage" id="founder-portrait" aria-label="Interactive founder portrait placeholder">
+              <span class="portrait-orbit portrait-orbit-one" data-parallax="1.4" aria-hidden="true"></span>
+              <span class="portrait-orbit portrait-orbit-two" data-parallax="-.8" aria-hidden="true"></span>
+              <span class="portrait-glow" data-parallax=".6" aria-hidden="true"></span>
+              <div class="founder-portrait-frame" data-tilt-target>
+                <img class="founder-portrait-image" src="founder-photo.jpeg" alt="AJ Accessories founder" loading="lazy" decoding="async">
+              </div>
+              <div class="portrait-float-card" data-parallax="1.9"><span class="portrait-float-dot"></span><span>FOUNDER PROFILE<br><strong>AJ ACCESSORIES</strong></span></div>
+              <span class="portrait-index" data-parallax="-.6">PROFILE / 001</span>
+            </div>
+            <div class="founder-portrait-caption">
+              <span>CEO &amp; FOUNDER</span>
+              <span class="caption-divider" aria-hidden="true"></span>
+              <span>AJ ACCESSORIES</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container founder-story-section" id="founder-story">
+        <div class="founder-story-heading">
+          <div><p class="eyebrow">A PERSONAL PERSPECTIVE</p><h2>The story <span>behind AJ.</span></h2></div>
+          <p>Founder profile information will be shared here as it becomes available.</p>
+        </div>
+        <div class="founder-edit-grid">
+          <article class="founder-edit-card founder-bio">
+            <span class="founder-card-index">01 / INTRODUCTION</span>
+            <h3>About Me</h3>
+            <label class="sr-only" for="founder-bio">Founder biography</label>
+            <textarea id="founder-bio" rows="4" placeholder="Founder biography not added yet." readonly></textarea>
+          </article>
+          <article class="founder-edit-card founder-vision">
+            <span class="founder-card-index">02 / FUTURE</span>
+            <h3>My Vision</h3>
+            <label class="sr-only" for="founder-vision">Vision for AJ Accessories</label>
+            <textarea id="founder-vision" rows="4" placeholder="Vision details not added yet." readonly></textarea>
+          </article>
+          <article class="founder-edit-card">
+            <span class="founder-card-index">03 / PURPOSE</span>
+            <h3>My Mission</h3>
+            <label class="sr-only" for="founder-mission">Founder mission</label>
+            <textarea id="founder-mission" rows="4" placeholder="Mission statement not added yet." readonly></textarea>
+          </article>
+          <article class="founder-edit-card">
+            <span class="founder-card-index">04 / AMBITION</span>
+            <h3>My Goals</h3>
+            <label class="sr-only" for="founder-goals">Founder goals</label>
+            <textarea id="founder-goals" rows="4" placeholder="Goals not added yet." readonly></textarea>
+          </article>
+        </div>
+      </div>
+
+      <div class="container founder-closing">
+        <div><p class="eyebrow">THE NEXT CHAPTER</p><h2>Built around <span>what matters.</span></h2></div>
+        <a class="button button-primary" href="#home">Discover AJ Accessories <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">CUSTOMER STORIES</p><h2>A little love <span>from the community</span></h2></div>
+        </div>
+        <p class="sample-disclaimer">Sample content only — these are not real customer reviews.</p>
+        <div class="testimonial-empty">
+          <span aria-hidden="true">✧</span>
+          <p>Verified customer stories will appear here once real feedback is available.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section container" id="newsletter">
+      <div class="newsletter-icon" aria-hidden="true">✳</div>
+      <div class="newsletter-copy"><p class="eyebrow">A NOTE FROM AJ</p><h2>Good things, <span>in your inbox.</span></h2><p>New arrivals, little updates and the occasional treat. No noise, just the good stuff.</p></div>
+      <form class="newsletter-form" id="newsletter-form">
+        <label class="sr-only" for="newsletter-email">Your email address</label>
+        <input id="newsletter-email" name="email" type="email" placeholder="Your email address" required>
+        <button class="button button-primary" type="submit">Count me in <span aria-hidden="true">→</span></button>
+        <p class="newsletter-message" id="newsletter-message" aria-live="polite">Demo only — signup is not connected yet.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="#home" aria-label="AJ Accessories home"><span class="brand-mark">AJ<span>.</span></span><span class="brand-name">ACCESSORIES</span></a>
+          <p>Accessories that<br>complete your style.</p>
+        </div>
+        <div class="footer-column"><h2>Explore</h2><a href="#home">Home</a><a href="#featured">Shop all</a><a href="#categories">Categories</a><a href="#about">Our story</a><a href="#founder">Founder</a></div>
+        <div class="footer-column"><h2>Help</h2><a href="#contact">Contact details coming soon</a><a href="#contact">Shipping information</a><a href="#contact">Returns &amp; exchanges</a><a href="#contact">FAQs</a><a href="admin.html">Admin sign in</a></div>
+        <div class="footer-column footer-social"><h2>Stay connected</h2><p>Follow along for new arrivals and everyday inspiration.</p><div class="social-links"><a href="#contact" aria-label="Instagram (link coming soon)">ig</a><a href="#contact" aria-label="Facebook (link coming soon)">f</a><a href="#contact" aria-label="TikTok (link coming soon)">tk</a></div><small>Social links coming soon</small></div>
+      </div>
+      <div class="footer-bottom"><p>© <span id="current-year"></span> AJ Accessories. All rights reserved.</p><p>Thoughtfully picked, for everyday.</p><a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="cart-panel-heading"><div><p class="eyebrow">YOUR LITTLE COLLECTION</p><h2 id="cart-title">Your bag <span class="cart-heading-count">(0)</span></h2></div><button class="icon-button cart-close" type="button" aria-label="Close shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty"><span aria-hidden="true">♡</span><p>Your bag is taking a little break.</p><button class="button button-outline" id="cart-empty-signin" type="button">Sign in to see your bag</button><a href="#featured" class="button button-primary cart-shop-link">Explore the collection</a></div>
+    <div class="cart-summary" id="cart-summary" hidden><div class="cart-subtotal"><span>Subtotal</span><strong id="cart-pricing">PKR 0</strong></div><p>Online transfers need verification. Cash on delivery is paid when your order arrives.</p><button class="button button-primary checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button></div>
+  </aside>
+
+  <dialog class="store-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <form class="dialog-card" id="auth-form">
+      <button class="dialog-close" type="button" data-close-dialog="auth-dialog" aria-label="Close sign in">×</button>
+      <p class="eyebrow">AJ ACCESSORIES ACCOUNT</p>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="dialog-description" id="auth-description">Sign in to save your bag and continue to checkout.</p>
+      <label for="auth-email">Email address</label>
+      <input id="auth-email" name="email" type="email" autocomplete="email" required>
+      <label for="auth-password">Password</label>
+      <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+      <p class="dialog-status" id="auth-status" role="status" aria-live="polite"></p>
+      <button class="button button-primary dialog-submit" id="auth-submit" type="submit">Sign in</button>
+      <button class="dialog-switch" id="auth-switch" type="button">New here? Create an account</button>
+    </form>
+  </dialog>
+
+  <dialog class="store-dialog orders-dialog" id="orders-dialog" aria-labelledby="orders-title">
+    <div class="orders-dialog-card">
+      <button class="dialog-close" type="button" data-close-dialog="orders-dialog" aria-label="Close orders">×</button>
+      <p class="eyebrow">YOUR AJ ACCOUNT</p>
+      <h2 id="orders-title">My orders</h2>
+      <p class="dialog-description" id="orders-status" role="status" aria-live="polite">View your purchases and payment status.</p>
+      <div id="my-orders-list" class="my-orders-list"></div>
+    </div>
+  </dialog>
+
+  <dialog class="store-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <form class="dialog-card" id="checkout-form">
+      <button class="dialog-close" type="button" data-close-dialog="checkout-dialog" aria-label="Close checkout">×</button>
+      <p class="eyebrow">DELIVERY &amp; PAYMENT</p>
+      <h2 id="checkout-title">Complete your order</h2>
+      <p class="dialog-description">Choose how you would like to pay. Online payments require a receipt screenshot for verification.</p>
+      <label for="shipping-name">Full name</label>
+      <input id="shipping-name" name="name" autocomplete="name" required minlength="2" maxlength="120">
+      <label for="shipping-phone">Phone number</label>
+      <input id="shipping-phone" name="phone" type="tel" autocomplete="tel" required minlength="5" maxlength="40">
+      <label for="shipping-address">Delivery address</label>
+      <textarea id="shipping-address" name="address" rows="3" autocomplete="street-address" required minlength="8" maxlength="500"></textarea>
+      <fieldset class="payment-method-picker">
+        <legend>Payment method</legend>
+        <label class="payment-method-option"><input type="radio" name="payment_method" value="cash_on_delivery" required><span><strong>Cash on delivery</strong><small>Pay when your order arrives.</small></span></label>
+        <label class="payment-method-option" id="online-payment-option"><input type="radio" name="payment_method" value="manual_online" required><span><strong>Online payment</strong><small>Transfer now and upload your payment receipt.</small></span></label>
+      </fieldset>
+      <section class="online-payment-panel" id="online-payment-panel" hidden aria-labelledby="payment-details-title">
+        <div class="payment-details-copy">
+          <p class="eyebrow">SECURE YOUR ORDER</p>
+          <h3 id="payment-details-title">Transfer details</h3>
+          <p class="payment-setup-message" id="payment-setup-message" hidden>Online payment is not set up yet. Please choose cash on delivery or ask the store administrator to add the payment details.</p>
+          <dl class="payment-account-details">
+            <div><dt>Account name</dt><dd id="payment-account-name">Not configured</dd></div>
+            <div><dt>Bank / wallet</dt><dd id="payment-bank-name">Not configured</dd></div>
+            <div><dt>Account number</dt><dd id="payment-account-number">Not configured</dd></div>
+          </dl>
+          <p class="payment-instructions" id="payment-instructions"></p>
+        </div>
+        <img class="payment-qr-image" id="payment-qr-image" alt="Store payment QR code" hidden>
+        <p class="payment-qr-status" id="payment-qr-status" role="status" hidden></p>
+        <label for="payment-proof">Payment screenshot <span class="field-required">Required</span></label>
+        <input id="payment-proof" name="payment_proof" type="file" accept="image/png,image/jpeg,image/webp">
+        <p class="payment-proof-hint">PNG, JPG or WebP · maximum 8 MB</p>
+        <label for="payment-reference">Transaction reference <span class="field-optional">(optional)</span></label>
+        <input id="payment-reference" name="reference" autocomplete="off" maxlength="200">
+      </section>
+      <p class="dialog-status" id="checkout-status" role="status" aria-live="polite"></p>
+      <button class="button button-primary dialog-submit" id="checkout-submit" type="submit">Place order</button>
+    </form>
+  </dialog>
+</body>
+</html>

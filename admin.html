@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f9ff">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Store administration — AJ Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="brand" href="index.html" aria-label="AJ Accessories store">
+      <span class="brand-mark">AJ<span>.</span></span>
+      <span class="brand-name">ACCESSORIES</span>
+    </a>
+    <div class="admin-header-actions">
+      <a class="text-link" href="index.html">View storefront <span aria-hidden="true">↗</span></a>
+      <button class="button button-outline" id="admin-signout" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-login-card" id="admin-login-card" aria-labelledby="admin-login-title">
+      <p class="eyebrow">AJ ACCESSORIES · SECURE AREA</p>
+      <h1 id="admin-login-title">Administrator sign in</h1>
+      <p>Use your administrator account. Admin access is granted separately in Supabase; creating a customer account does not grant administrator permissions.</p>
+      <form id="admin-login-form" class="admin-form">
+        <label for="admin-email">Email address</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" required>
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" type="submit">Sign in securely <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="admin-notice" id="admin-login-notice" role="status" aria-live="polite"></p>
+      <a class="text-link" href="index.html">Return to the store <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="admin-dashboard" id="admin-dashboard" hidden aria-labelledby="admin-title">
+      <div class="admin-welcome">
+        <div>
+          <p class="eyebrow">STORE CONTROL CENTER</p>
+          <h1 id="admin-title">Good to see you.</h1>
+          <p id="admin-user-email"></p>
+        </div>
+        <a class="button button-primary" href="index.html">Open storefront <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="admin-notice" id="admin-notice" role="status" aria-live="polite"></p>
+      <nav class="admin-tabs" aria-label="Administration sections">
+        <button type="button" class="admin-tab is-active" data-admin-tab="overview" aria-selected="true">Overview</button>
+        <button type="button" class="admin-tab" data-admin-tab="products" aria-selected="false">Products &amp; categories</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders" aria-selected="false">Orders &amp; payments</button>
+        <button type="button" class="admin-tab" data-admin-tab="content" aria-selected="false">Store content &amp; offers</button>
+        <button type="button" class="admin-tab" data-admin-tab="customers" aria-selected="false">Customers</button>
+      </nav>
+
+      <section class="admin-panel is-active" data-admin-panel="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Store overview</h2>
+        <div class="admin-metrics">
+          <article class="admin-metric"><span>Active products</span><strong id="metric-products">—</strong></article>
+          <article class="admin-metric"><span>Online payments to review</span><strong id="metric-pending">—</strong></article>
+          <article class="admin-metric"><span>Customer accounts</span><strong id="metric-customers">—</strong></article>
+        </div>
+        <p class="admin-help">Product prices and stock start unset. Enter confirmed values before making products available for checkout. Online transfers are reviewed manually until a supported payment gateway is connected.</p>
+      </section>
+
+      <section class="admin-panel" data-admin-panel="products" aria-labelledby="products-heading" hidden>
+        <h2 id="products-heading">Products &amp; categories</h2>
+        <div class="admin-columns">
+          <form id="product-form" class="admin-form admin-card">
+            <h3 id="product-form-heading">Add a product</h3>
+            <input id="product-id" type="hidden">
+            <label for="product-name">Product name</label>
+            <input id="product-name" required maxlength="120">
+            <label for="product-description">Description</label>
+            <textarea id="product-description" rows="3" maxlength="1000"></textarea>
+            <label for="product-category">Category</label>
+            <select id="product-category" required></select>
+            <div class="admin-field-row">
+              <div><label for="product-price">Price (PKR)</label><input id="product-price" type="number" min="0.01" step="0.01" placeholder="Not set"></div>
+              <div><label for="product-stock">Stock</label><input id="product-stock" type="number" min="0" step="1" value="0" required></div>
+            </div>
+            <label for="product-image">Product image URL</label>
+            <input id="product-image" type="url" placeholder="https://…" required>
+            <label class="admin-checkbox"><input id="product-active" type="checkbox" checked> Visible in the storefront</label>
+            <div class="admin-form-actions"><button class="button button-primary" type="submit">Save product</button><button class="button button-outline" id="product-cancel" type="button" hidden>Cancel edit</button></div>
+          </form>
+
+          <div class="admin-card">
+            <h3>Product catalog</h3>
+            <div id="admin-products" class="admin-record-list"></div>
+          </div>
+        </div>
+        <div class="admin-card admin-category-card">
+          <h3>Manage categories</h3>
+          <form id="category-form" class="admin-inline-form">
+            <input id="category-id" type="hidden">
+            <input id="category-name" aria-label="Category name" placeholder="Category name" required maxlength="80">
+            <input id="category-image" type="url" aria-label="Category image URL" placeholder="Image URL (https://…)" required>
+            <label class="admin-checkbox"><input id="category-active" type="checkbox" checked> Visible</label>
+            <button class="button button-primary" type="submit">Save category</button>
+            <button class="button button-outline" id="category-cancel" type="button" hidden>Cancel edit</button>
+          </form>
+          <div id="admin-categories" class="admin-record-list"></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-admin-panel="orders" aria-labelledby="orders-heading" hidden>
+        <h2 id="orders-heading">Orders &amp; payment approval</h2>
+        <p class="admin-help">Review online payment screenshots and approve or reject transfers. Automatic approval requires a supported payment gateway.</p>
+        <div id="admin-orders" class="admin-record-list"></div>
+      </section>
+
+      <section class="admin-panel" data-admin-panel="content" aria-labelledby="content-heading" hidden>
+        <h2 id="content-heading">Store content &amp; offers</h2>
+        <div class="admin-columns">
+          <form id="content-form" class="admin-form admin-card">
+            <h3>Homepage &amp; founder profile</h3>
+            <div id="content-fields" class="admin-content-fields"></div>
+            <button class="button button-primary" type="submit">Save store content</button>
+          </form>
+          <div class="admin-card">
+            <h3>Promotional offers</h3>
+            <form id="promotion-form" class="admin-form">
+              <input id="promotion-id" type="hidden">
+              <label for="promotion-title">Offer title</label>
+              <input id="promotion-title" required maxlength="140">
+              <label for="promotion-description">Description</label>
+              <textarea id="promotion-description" rows="3" maxlength="1000"></textarea>
+              <label for="promotion-image">Image URL (optional)</label>
+              <input id="promotion-image" type="url" placeholder="https://…">
+              <label class="admin-checkbox"><input id="promotion-active" type="checkbox"> Show this offer</label>
+              <button class="button button-primary" type="submit">Add offer</button>
+              <button class="button button-outline" id="promotion-cancel" type="button" hidden>Cancel edit</button>
+            </form>
+            <div id="admin-promotions" class="admin-record-list"></div>
+          </div>
+        </div>
+        <form id="payment-settings-form" class="admin-card admin-payment-settings">
+          <div class="admin-card-heading">
+            <div>
+              <p class="eyebrow">CUSTOMER CHECKOUT</p>
+              <h3>Online payment details</h3>
+            </div>
+            <span class="admin-live-tag">Shown to customers</span>
+          </div>
+          <p class="admin-help">Enter your real account details. These values are displayed on the checkout payment screen. Online payment stays unavailable until an account name and number are saved.</p>
+          <div class="admin-payment-fields">
+            <div><label for="admin-payment-account-name">Account holder name</label><input id="admin-payment-account-name" maxlength="160" autocomplete="off"></div>
+            <div><label for="admin-payment-bank-name">Bank or wallet name</label><input id="admin-payment-bank-name" maxlength="120" autocomplete="off"></div>
+            <div><label for="admin-payment-account-number">Account number / IBAN</label><input id="admin-payment-account-number" maxlength="80" autocomplete="off"></div>
+            <div>
+              <label for="admin-payment-qr-file">Upload payment QR image (optional)</label>
+              <input id="admin-payment-qr-file" type="file" accept="image/*">
+              <p class="admin-field-hint">Choose any image format supported by your device, up to 20 MB. Google Photos sharing links are not direct image files.</p>
+            </div>
+            <div class="admin-payment-instructions"><label for="admin-payment-instructions">Customer instructions (optional)</label><textarea id="admin-payment-instructions" rows="3" maxlength="500"></textarea></div>
+          </div>
+          <div class="admin-qr-preview">
+            <img id="admin-payment-qr-preview" alt="Payment QR code preview" hidden>
+            <p class="payment-qr-status" id="admin-payment-qr-preview-status" role="status">No QR image uploaded yet.</p>
+          </div>
+          <div class="admin-form-actions"><button class="button button-primary" type="submit">Save payment details</button></div>
+        </form>
+      </section>
+
+      <section class="admin-panel" data-admin-panel="customers" aria-labelledby="customers-heading" hidden>
+        <h2 id="customers-heading">Customer accounts</h2>
+        <p class="admin-help">Customer records are shown for order support. Authentication credentials are never displayed here.</p>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Email</th><th>Account created</th></tr></thead>
+            <tbody id="admin-customers"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
