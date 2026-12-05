@@ -7,9 +7,6 @@ const categoryGrid = document.querySelector("#category-grid");
 const noResults = document.querySelector("#no-results");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
-const mobileToolsToggle = document.querySelector(".mobile-tools-toggle");
-const mobileToolsPanel = document.querySelector("#mobile-tools-panel");
-const mobileSearchToggle = document.querySelector(".mobile-search-toggle");
 const cartButton = document.querySelector(".cart-button");
 const cartPanel = document.querySelector("#cart-panel");
 const cartBackdrop = document.querySelector("#cart-backdrop");
@@ -682,7 +679,6 @@ searchInput.addEventListener("input", filterProducts);
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   filterProducts();
-  setMobileToolsOpen(false);
   document.querySelector("#featured").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -843,40 +839,7 @@ document.querySelectorAll("[data-close-dialog]").forEach((button) => {
   button.addEventListener("click", () => document.getElementById(button.dataset.closeDialog).close());
 });
 
-function setMobileToolsOpen(isOpen) {
-  mobileToolsToggle.setAttribute("aria-expanded", String(isOpen));
-  mobileToolsToggle.setAttribute("aria-label", isOpen ? "Close quick tools" : "Open quick tools");
-  mobileToolsPanel.classList.toggle("is-open", isOpen);
-  if (!isOpen) {
-    mobileToolsPanel.classList.remove("is-search-open");
-    mobileSearchToggle.setAttribute("aria-expanded", "false");
-  }
-}
-
-mobileToolsToggle.addEventListener("click", () => {
-  setMobileToolsOpen(mobileToolsToggle.getAttribute("aria-expanded") !== "true");
-});
-
-mobileSearchToggle.addEventListener("click", () => {
-  const isOpen = mobileToolsPanel.classList.toggle("is-search-open");
-  mobileSearchToggle.setAttribute("aria-expanded", String(isOpen));
-  if (isOpen) searchInput.focus();
-});
-
-mobileToolsPanel.addEventListener("click", (event) => {
-  if (event.target.closest(".account-button, .orders-button, .admin-shortcut")) {
-    setMobileToolsOpen(false);
-  }
-});
-
-document.addEventListener("click", (event) => {
-  if (!mobileToolsPanel.contains(event.target) && !mobileToolsToggle.contains(event.target)) {
-    setMobileToolsOpen(false);
-  }
-});
-
 menuToggle.addEventListener("click", () => {
-  setMobileToolsOpen(false);
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
@@ -894,7 +857,6 @@ navigation.querySelectorAll("a").forEach((link) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (cartPanel.classList.contains("is-open")) closeCart();
-    setMobileToolsOpen(false);
     navigation.classList.remove("is-open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open menu");
