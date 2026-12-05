@@ -44,8 +44,10 @@
       <div class="header-actions">
         <form class="search-form" role="search">
           <label class="sr-only" for="product-search">Search products</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
           <input id="product-search" type="search" placeholder="Search..." autocomplete="off">
+          <button class="search-submit" type="submit" aria-label="Search products">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          </button>
         </form>
         <button class="icon-button account-button" id="account-button" type="button" aria-label="Sign in to your account">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"/></svg>
@@ -352,6 +354,11 @@
       <p class="eyebrow">AJ ACCESSORIES ACCOUNT</p>
       <h2 id="auth-title">Welcome back</h2>
       <p class="dialog-description" id="auth-description">Sign in to save your bag and continue to checkout.</p>
+      <button class="button button-outline google-signin-button" id="google-signin" type="button">
+        <span class="google-mark" aria-hidden="true">G</span>
+        Continue with Google
+      </button>
+      <div class="auth-divider"><span>or use email and password</span></div>
       <label for="auth-email">Email address</label>
       <input id="auth-email" name="email" type="email" autocomplete="email" required>
       <label for="auth-password">Password</label>

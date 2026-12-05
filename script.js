@@ -20,6 +20,7 @@ const accountButton = document.querySelector("#account-button");
 const authDialog = document.querySelector("#auth-dialog");
 const authForm = document.querySelector("#auth-form");
 const authStatus = document.querySelector("#auth-status");
+const googleSignInButton = document.querySelector("#google-signin");
 const toast = document.querySelector("#toast");
 const newsletterForm = document.querySelector("#newsletter-form");
 const newsletterMessage = document.querySelector("#newsletter-message");
@@ -677,6 +678,12 @@ function setStoreDataError(error) {
 searchInput.addEventListener("input", filterProducts);
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  if (window.matchMedia("(max-width: 740px)").matches && !searchForm.classList.contains("is-expanded")) {
+    searchForm.classList.add("is-expanded");
+    searchInput.focus();
+    return;
+  }
+  filterProducts();
   document.querySelector("#featured").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -811,6 +818,26 @@ authForm.addEventListener("submit", async (event) => {
 
 document.querySelector("#auth-switch").addEventListener("click", () => {
   setAuthMode(authMode === "signin" ? "signup" : "signin");
+});
+
+googleSignInButton.addEventListener("click", async () => {
+  if (!client) return showToast(window.ajSupabaseError || "Account sign-in is unavailable.");
+  googleSignInButton.disabled = true;
+  authStatus.textContent = "Connecting to Google…";
+  authStatus.classList.remove("is-error");
+  try {
+    const { error } = await client.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: new URL(window.location.pathname, window.location.origin).href
+      }
+    });
+    if (error) throw error;
+  } catch (error) {
+    authStatus.textContent = `Google sign-in failed. ${error.message || "Please try again."}`;
+    authStatus.classList.add("is-error");
+    googleSignInButton.disabled = false;
+  }
 });
 
 document.querySelectorAll("[data-close-dialog]").forEach((button) => {
