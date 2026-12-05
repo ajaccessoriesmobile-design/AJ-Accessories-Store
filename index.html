@@ -42,24 +42,36 @@
       </nav>
 
       <div class="header-actions">
-        <form class="search-form" role="search">
-          <label class="sr-only" for="product-search">Search products</label>
-          <input id="product-search" type="search" placeholder="Search..." autocomplete="off">
-          <button class="search-submit" type="submit" aria-label="Search products">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <div class="mobile-tools">
+          <button class="mobile-tools-toggle" type="button" aria-label="Open quick tools" aria-expanded="false" aria-controls="mobile-tools-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h6l2 2h8v8H4z"/><path d="M7.5 13.5h3v3h-3zM13.5 13.5h3v3h-3z"/></svg>
           </button>
-        </form>
-        <button class="icon-button account-button" id="account-button" type="button" aria-label="Sign in to your account">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"/></svg>
-        </button>
-        <button class="orders-button" id="orders-button" type="button" aria-label="View my orders">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z"/><path d="M9 4.5v-2h6v2M8.5 10h7M8.5 14h7"/></svg>
-          <span>Orders</span>
-        </button>
-        <a class="admin-shortcut" href="admin.html" aria-label="Admin sign in" title="Admin sign in">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
-          <span>Admin</span>
-        </a>
+          <div class="mobile-tools-panel" id="mobile-tools-panel" role="group" aria-label="Quick tools">
+            <form class="search-form" role="search">
+              <label class="sr-only" for="product-search">Search products</label>
+              <input id="product-search" type="search" placeholder="Search..." autocomplete="off">
+              <button class="search-submit" type="submit" aria-label="Search products">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              </button>
+            </form>
+            <button class="mobile-search-toggle" type="button" aria-label="Search products" aria-expanded="false" aria-controls="product-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <span>Search</span>
+            </button>
+            <button class="icon-button account-button" id="account-button" type="button" aria-label="Sign in to your account">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.2-5.2 7-5.2s6.3 1.8 7 5.2"/></svg>
+              <span>Account</span>
+            </button>
+            <button class="orders-button" id="orders-button" type="button" aria-label="View my orders">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z"/><path d="M9 4.5v-2h6v2M8.5 10h7M8.5 14h7"/></svg>
+              <span>Orders</span>
+            </button>
+            <a class="admin-shortcut" href="admin.html" aria-label="Admin sign in" title="Admin sign in">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>
+              <span>Admin</span>
+            </a>
+          </div>
+        </div>
         <button class="cart-button" type="button" aria-label="Open shopping bag, 0 items" aria-controls="cart-panel" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l1.2 12H4.3L5.5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
           <span class="cart-label">Bag</span>
@@ -155,13 +167,6 @@
           <div class="filter-row" role="group" aria-label="Filter products by category">
             <button class="filter-chip is-selected" type="button" data-filter="All" aria-pressed="true">All</button>
           </div>
-        </div>
-        <div class="mobile-quick-folder" id="mobile-quick-folder" aria-label="Quick product picks">
-          <div class="mobile-quick-folder-heading">
-            <span>Quick picks</span>
-            <span class="mobile-quick-folder-count" aria-hidden="true">4</span>
-          </div>
-          <div class="mobile-quick-folder-grid" id="mobile-product-shortcuts"></div>
         </div>
         <div class="product-grid" id="product-grid" aria-live="polite">
           <article class="product-card" data-product-id="a24b6a5a-a801-4fe9-8aa4-46167f073c01" data-category="Phone Cases" data-name="Everyday Clear Case">

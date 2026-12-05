@@ -2,13 +2,14 @@ const client = window.ajSupabase;
 const searchInput = document.querySelector("#product-search");
 const searchForm = document.querySelector(".search-form");
 const productGrid = document.querySelector("#product-grid");
-const mobileQuickFolder = document.querySelector("#mobile-quick-folder");
-const mobileProductShortcuts = document.querySelector("#mobile-product-shortcuts");
 const filterRow = document.querySelector(".filter-row");
 const categoryGrid = document.querySelector("#category-grid");
 const noResults = document.querySelector("#no-results");
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
+const mobileToolsToggle = document.querySelector(".mobile-tools-toggle");
+const mobileToolsPanel = document.querySelector("#mobile-tools-panel");
+const mobileSearchToggle = document.querySelector(".mobile-search-toggle");
 const cartButton = document.querySelector(".cart-button");
 const cartPanel = document.querySelector("#cart-panel");
 const cartBackdrop = document.querySelector("#cart-backdrop");
@@ -254,44 +255,6 @@ function renderProducts() {
     productGrid.append(card);
   });
   filterProducts();
-  renderMobileProductShortcuts();
-}
-
-function renderMobileProductShortcuts() {
-  const cards = [...productGrid.querySelectorAll(".product-card")].slice(0, 4);
-  mobileProductShortcuts.replaceChildren();
-
-  cards.forEach((card) => {
-    const name = card.dataset.name || card.querySelector("h3")?.textContent || "Product";
-    const button = document.createElement("button");
-    button.className = "mobile-quick-product";
-    button.type = "button";
-    button.dataset.shortcutProductId = card.dataset.productId || "";
-    button.setAttribute("aria-label", `Open ${name}`);
-
-    const sourceImage = card.querySelector(".product-image img");
-    if (sourceImage && !sourceImage.hidden && sourceImage.getAttribute("src")) {
-      const image = document.createElement("img");
-      image.src = sourceImage.src;
-      image.alt = "";
-      image.loading = "lazy";
-      button.append(image);
-    } else {
-      const placeholder = document.createElement("span");
-      placeholder.className = "mobile-quick-product-placeholder";
-      placeholder.setAttribute("aria-hidden", "true");
-      placeholder.textContent = "AJ";
-      button.append(placeholder);
-    }
-
-    const label = document.createElement("span");
-    label.textContent = name;
-    button.append(label);
-    mobileProductShortcuts.append(button);
-  });
-
-  mobileQuickFolder.querySelector(".mobile-quick-folder-count").textContent = String(cards.length);
-  mobileQuickFolder.hidden = cards.length === 0;
 }
 
 function applyStoreContent(content, promotion) {
@@ -719,6 +682,7 @@ searchInput.addEventListener("input", filterProducts);
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   filterProducts();
+  setMobileToolsOpen(false);
   document.querySelector("#featured").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -727,23 +691,6 @@ categoryGrid.addEventListener("click", (event) => {
   if (!link) return;
   const category = categories.find((entry) => entry.slug === link.dataset.categoryLink);
   selectCategory(category?.slug || "All");
-});
-
-mobileProductShortcuts.addEventListener("click", (event) => {
-  const shortcut = event.target.closest("[data-shortcut-product-id]");
-  if (!shortcut) return;
-  const card = [...productGrid.querySelectorAll(".product-card")]
-    .find((productCard) => productCard.dataset.productId === shortcut.dataset.shortcutProductId);
-  if (!card) return;
-
-  searchInput.value = "";
-  selectCategory("All");
-  card.scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    block: "center"
-  });
-  card.classList.add("is-quick-target");
-  window.setTimeout(() => card.classList.remove("is-quick-target"), 1800);
 });
 
 productGrid.addEventListener("click", (event) => {
@@ -896,7 +843,40 @@ document.querySelectorAll("[data-close-dialog]").forEach((button) => {
   button.addEventListener("click", () => document.getElementById(button.dataset.closeDialog).close());
 });
 
+function setMobileToolsOpen(isOpen) {
+  mobileToolsToggle.setAttribute("aria-expanded", String(isOpen));
+  mobileToolsToggle.setAttribute("aria-label", isOpen ? "Close quick tools" : "Open quick tools");
+  mobileToolsPanel.classList.toggle("is-open", isOpen);
+  if (!isOpen) {
+    mobileToolsPanel.classList.remove("is-search-open");
+    mobileSearchToggle.setAttribute("aria-expanded", "false");
+  }
+}
+
+mobileToolsToggle.addEventListener("click", () => {
+  setMobileToolsOpen(mobileToolsToggle.getAttribute("aria-expanded") !== "true");
+});
+
+mobileSearchToggle.addEventListener("click", () => {
+  const isOpen = mobileToolsPanel.classList.toggle("is-search-open");
+  mobileSearchToggle.setAttribute("aria-expanded", String(isOpen));
+  if (isOpen) searchInput.focus();
+});
+
+mobileToolsPanel.addEventListener("click", (event) => {
+  if (event.target.closest(".account-button, .orders-button, .admin-shortcut")) {
+    setMobileToolsOpen(false);
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (!mobileToolsPanel.contains(event.target) && !mobileToolsToggle.contains(event.target)) {
+    setMobileToolsOpen(false);
+  }
+});
+
 menuToggle.addEventListener("click", () => {
+  setMobileToolsOpen(false);
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
@@ -914,6 +894,7 @@ navigation.querySelectorAll("a").forEach((link) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (cartPanel.classList.contains("is-open")) closeCart();
+    setMobileToolsOpen(false);
     navigation.classList.remove("is-open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open menu");
@@ -931,7 +912,6 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
 renderPaymentDetails({});
 updateCheckoutPaymentUI();
 updateCart();
-renderMobileProductShortcuts();
 
 if (client) {
   loadStoreData().catch(setStoreDataError);
