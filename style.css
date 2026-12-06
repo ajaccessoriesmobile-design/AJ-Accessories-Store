@@ -940,18 +940,24 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .account-nav-button:hover { color: var(--blue-deep); }
 @media (max-width: 740px) {
+  /* Match Login to the other full-width mobile menu links. */
   .primary-navigation .account-nav-button {
-    align-self: flex-start;
-    display: inline-flex;
-    width: fit-content;
+    align-self: stretch;
+    display: flex;
+    width: 100%;
     min-width: 0;
     min-height: 0;
-    padding: 8px 0;
+    justify-content: flex-start;
+    padding: 11px 0;
     border: 0;
+    border-bottom: 1px solid #f0f4f6;
     border-radius: 0;
     background: transparent;
     appearance: none;
     font-size: 12px;
     line-height: inherit;
+  }
+  .primary-navigation .account-nav-button svg {
+    display: none;
   }
 }
