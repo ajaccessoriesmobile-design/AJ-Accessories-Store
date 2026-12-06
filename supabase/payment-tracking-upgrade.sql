@@ -350,11 +350,7 @@ begin
 
   update public.orders
   set order_status = p_status,
-      current_location = trim(coalesce(p_location, '')),
-      payment_status = case
-        when payment_method = 'cash_on_delivery' and p_status = 'delivered' then 'approved'
-        else payment_status
-      end
+      current_location = trim(coalesce(p_location, ''))
   where id = p_order_id;
 
   insert into public.order_tracking_events (order_id, status, location, note, created_by)

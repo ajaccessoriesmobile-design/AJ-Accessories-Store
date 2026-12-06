@@ -514,14 +514,14 @@ async function syncAuthSession(session) {
 }
 
 function customerPaymentStatus(order) {
-  if (order.payment_method === "cash_on_delivery") return "Due on delivery";
+  if (order.payment_method === "cash_on_delivery") return order.payment_status === "approved" ? "Paid" : "Due on delivery";
   if (order.payment_status === "approved") return "Payment verified";
   if (order.payment_status === "rejected") return "Payment not approved";
   return "Payment under review";
 }
 
 function customerOrderStatus(order) {
-  if (order.payment_method === "cash_on_delivery") return "Order received";
+  if (order.payment_method === "cash_on_delivery") return order.payment_status === "approved" ? "Payment collected" : "Order received";
   if (order.payment_status === "approved") return "Payment verified";
   if (order.payment_status === "rejected") return "Payment not approved";
   return "Payment under review";

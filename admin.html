@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-client.js" defer></script>
-  <script src="admin.js" defer></script>
+  <script src="admin.js?v=cod-payment-1" defer></script>
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -112,8 +112,8 @@
       </section>
 
       <section class="admin-panel" data-admin-panel="orders" aria-labelledby="orders-heading" hidden>
-        <h2 id="orders-heading">Orders &amp; payment approval</h2>
-        <p class="admin-help">Review online payment screenshots and approve or reject transfers. Automatic approval requires a supported payment gateway.</p>
+        <h2 id="orders-heading">Orders &amp; payment status</h2>
+        <p class="admin-help">Review online transfer receipts and approve or reject them. Cash-on-delivery orders stay due until you collect the cash and mark them paid.</p>
         <div id="admin-orders" class="admin-record-list"></div>
       </section>
 

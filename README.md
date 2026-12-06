@@ -5,7 +5,7 @@ Static storefront with Supabase email/password and Google sign-in, a user-owned 
 ## Supabase setup
 
 1. In `supabase-client.js`, replace `YOUR_PROJECT_ID` and `YOUR_SUPABASE_PUBLISHABLE_KEY` with the project URL and publishable (browser-safe) key from Supabase Project Settings → API.
-2. In the Supabase SQL Editor, run `supabase/schema.sql`, then run `supabase/payment-tracking-upgrade.sql` and `supabase/payment-qr-storage.sql`. If the original schema has already been applied, run both upgrade files.
+2. In the Supabase SQL Editor, run `supabase/schema.sql`, then run `supabase/payment-tracking-upgrade.sql`, `supabase/cod-payment-status-upgrade.sql`, and `supabase/payment-qr-storage.sql` in that order. If the original schema has already been applied, run the upgrade files in that order.
 3. Configure Supabase Auth email confirmation and allowed redirect URLs for your Live Server address and deployed site. The email/password form accepts Gmail addresses; Google sign-in also requires enabling the Google provider in Supabase Auth and configuring its OAuth client ID and secret. Add the Supabase callback URL shown in the provider settings to your Google OAuth client's authorized redirect URIs.
 4. Open the storefront through Live Server (or your web host), create an account, and confirm its email. Do not open `index.html` directly with a `file://` URL; Supabase sign-in requires an HTTP origin.
 5. In `supabase/bootstrap-admin.sql`, replace `REPLACE_WITH_ADMIN_EMAIL` with that confirmed account's email and run the file manually in the Supabase SQL Editor.
@@ -34,7 +34,7 @@ This free address uses GitHub's domain. A custom `.com` or `.pk` address require
 - Configure the account name, bank or wallet, account number, upload a QR image, and set checkout instructions shown to customers.
 - Review online-payment screenshots and approve or reject transfers.
 
-Customers choose cash on delivery or online payment at checkout. Online orders require a receipt screenshot stored in the private `payment-proofs` bucket and remain under review until an administrator approves or rejects the payment. Customers can open **Orders** in the storefront to see their items and payment status; approved or rejected online payments link to separate outcome pages, which verify the order status for the signed-in customer. Pending payments are never presented as approved. The site does not display delivery locations or tracking milestones.
+Customers choose cash on delivery or online payment at checkout. COD remains due until an administrator confirms cash collection with **Mark COD as paid**; both the customer and admin then see it as paid. Online orders require a receipt screenshot stored in the private `payment-proofs` bucket and remain under review until an administrator approves or rejects the payment. Customers can open **Orders** in the storefront to see their items and payment status; approved or rejected online payments link to separate outcome pages, which verify the order status for the signed-in customer. Pending payments are never presented as approved. The site does not display delivery locations or tracking milestones.
 
 Product images are managed with image URLs. Customer authentication credentials are not exposed in the dashboard. Account role changes must be done manually in Supabase.
 

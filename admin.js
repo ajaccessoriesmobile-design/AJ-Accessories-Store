@@ -360,11 +360,11 @@ function renderOrder(order, items, email, proofUrl) {
   title.textContent = `Order ${order.id.slice(0, 8).toUpperCase()}`;
   const status = document.createElement("span");
   status.className = `admin-status status-${order.payment_status}`;
-  status.textContent = ({
-    pending: "Payment pending",
-    approved: "Payment approved",
-    rejected: "Payment rejected"
-  })[order.payment_status] || "Payment status unavailable";
+  const isCashOnDelivery = order.payment_method === "cash_on_delivery";
+  const paymentLabels = isCashOnDelivery
+    ? { pending: "COD due on delivery", approved: "COD paid" }
+    : { pending: "Payment pending", approved: "Payment approved", rejected: "Payment rejected" };
+  status.textContent = paymentLabels[order.payment_status] || "Payment status unavailable";
   heading.append(title, status);
   const summary = document.createElement("p");
   summary.className = "admin-order-summary";
@@ -373,7 +373,9 @@ function renderOrder(order, items, email, proofUrl) {
   shipping.textContent = `${order.shipping_name} · ${order.shipping_phone} · ${order.shipping_address}`;
   const payment = document.createElement("p");
   const paymentMethod = order.payment_method === "cash_on_delivery" ? "Cash on delivery" : "Online payment";
-  payment.textContent = `${paymentMethod} · Reference: ${order.payment_reference || "Not provided"}`;
+  payment.textContent = isCashOnDelivery
+    ? paymentMethod
+    : `${paymentMethod} · Reference: ${order.payment_reference || "Not provided"}`;
   const itemList = document.createElement("ul");
   itemList.className = "admin-order-items";
   items.forEach((item) => {
@@ -404,18 +406,32 @@ function renderOrder(order, items, email, proofUrl) {
   }
   card.append(itemList);
 
+  const paymentActions = [];
   if (order.payment_method === "manual_online" && order.payment_status === "pending") {
+    paymentActions.push(
+      ["Approve payment", "button button-primary", "approve_online_payment", "payment approved", false],
+      ["Reject payment", "button button-outline", "reject_online_payment", "payment rejected", false]
+    );
+  } else if (isCashOnDelivery && order.payment_status === "pending" && order.order_status !== "cancelled") {
+    paymentActions.push([
+      "Mark COD as paid",
+      "button button-primary",
+      "mark_cod_payment_received",
+      "COD payment marked as collected",
+      true
+    ]);
+  }
+
+  if (paymentActions.length) {
     const actions = document.createElement("div");
     actions.className = "admin-form-actions";
-    [
-      ["Approve payment", "button button-primary", "approve_online_payment"],
-      ["Reject payment", "button button-outline", "reject_online_payment"]
-    ].forEach(([label, className, rpc]) => {
+    paymentActions.forEach(([label, className, rpc, successMessage, confirmCollection]) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = className;
       button.textContent = label;
       button.addEventListener("click", guardAdminAction(async () => {
+        if (confirmCollection && !window.confirm(`Confirm that cash was collected for order ${order.id.slice(0, 8).toUpperCase()}?`)) return;
         button.disabled = true;
         try {
           const { error } = await client.rpc(rpc, { p_order_id: order.id });
@@ -424,7 +440,7 @@ function renderOrder(order, items, email, proofUrl) {
             return;
           }
           await loadOverview();
-          showNotice(adminNotice, `Order ${order.id.slice(0, 8)} payment ${rpc === "approve_online_payment" ? "approved" : "rejected"}.`);
+          showNotice(adminNotice, `Order ${order.id.slice(0, 8).toUpperCase()} ${successMessage}.`);
         } finally {
           button.disabled = false;
         }
