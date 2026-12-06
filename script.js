@@ -500,6 +500,7 @@ async function syncAuthSession(session) {
     currentSession = null;
     currentSessionToken = null;
     accountButton.setAttribute("aria-label", "Sign in to your account");
+    accountButton.querySelector(".account-label").textContent = "Login";
     accountButton.classList.remove("is-authenticated");
     pendingProductId = null;
     cart.clear();
@@ -512,6 +513,7 @@ async function syncAuthSession(session) {
   currentSession = null;
   currentSessionToken = null;
   accountButton.setAttribute("aria-label", "Sign in to your account");
+    accountButton.querySelector(".account-label").textContent = "Login";
   accountButton.classList.remove("is-authenticated");
   if (!sameUser) {
     cart.clear();
@@ -521,6 +523,7 @@ async function syncAuthSession(session) {
   currentSession = session;
   currentSessionToken = session.access_token;
   accountButton.setAttribute("aria-label", session ? "Sign out of your account" : "Sign in to your account");
+  accountButton.querySelector(".account-label").textContent = session ? "Sign out" : "Login";
   accountButton.classList.toggle("is-authenticated", Boolean(session));
   await loadCart();
   if (pendingProductId) {
