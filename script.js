@@ -773,6 +773,9 @@ document.querySelector("#checkout-form").addEventListener("submit", (event) => {
 });
 
 accountButton.addEventListener("click", async () => {
+  navigation.classList.remove("is-open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Open menu");
   if (!currentSession) return openAuthDialog();
   if (!window.confirm("Sign out of your AJ Accessories account?")) return;
   try {
