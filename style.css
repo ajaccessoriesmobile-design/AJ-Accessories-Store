@@ -911,3 +911,40 @@ h1, h2, h3, p { margin-top: 0; }
   .policy-content { padding: 22px 18px; }
   .policy-content p, .policy-content li { font-size: 12px; }
 }
+
+
+/* Keep account access visible inside the responsive navigation on every screen size. */
+.account-nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  color: #526878;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.account-nav-button svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.account-nav-button:hover { color: var(--blue-deep); }
+@media (max-width: 740px) {
+  .primary-navigation .account-nav-button {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0f4f6;
+    font-size: 12px;
+  }
+}
