@@ -482,8 +482,15 @@ function setAuthMode(mode) {
     : "Sign in to save your bag and continue to checkout.";
   document.querySelector("#auth-submit").textContent = isSignup ? "Create account" : "Sign in";
   document.querySelector("#auth-password").autocomplete = isSignup ? "new-password" : "current-password";
-  document.querySelector("#auth-switch").textContent = isSignup ? "Already have an account? Sign in" : "New here? Create an account";
+  document.querySelector("#auth-password-label").hidden = false;
+  document.querySelector("#auth-password").hidden = false;
+  document.querySelector("#auth-submit").hidden = false;
+  document.querySelector("#auth-switch").hidden = false;
+  document.querySelector("#auth-extra-actions").hidden = isSignup;
+  document.querySelector("#auth-login-code-panel").hidden = true;
+  document.querySelector("#auth-reset-panel").hidden = true;
   authStatus.textContent = "";
+  authStatus.classList.remove("is-error");
 }
 
 function openAuthDialog(message = "") {
@@ -849,6 +856,137 @@ authForm.addEventListener("submit", async (event) => {
 
 document.querySelector("#auth-switch").addEventListener("click", () => {
   setAuthMode(authMode === "signin" ? "signup" : "signin");
+});
+
+function showEmailCodeFlow(panelId, statusMessage) {
+  document.querySelector("#auth-password-label").hidden = true;
+  document.querySelector("#auth-password").hidden = true;
+  document.querySelector("#auth-submit").hidden = true;
+  document.querySelector("#auth-switch").hidden = true;
+  document.querySelector("#auth-extra-actions").hidden = true;
+  document.querySelector("#auth-login-code-panel").hidden = panelId !== "auth-login-code-panel";
+  document.querySelector("#auth-reset-panel").hidden = panelId !== "auth-reset-panel";
+  authStatus.textContent = statusMessage;
+  authStatus.classList.remove("is-error");
+}
+
+document.querySelector("#auth-email-code").addEventListener("click", async () => {
+  if (!client) return showToast(window.ajSupabaseError || "Account sign-in is unavailable.");
+  const email = formValue("#auth-email");
+  if (!email) {
+    authStatus.textContent = "Enter your email address first.";
+    authStatus.classList.add("is-error");
+    document.querySelector("#auth-email").focus();
+    return;
+  }
+  const button = document.querySelector("#auth-email-code");
+  button.disabled = true;
+  authStatus.textContent = "Sending your sign-in code…";
+  authStatus.classList.remove("is-error");
+  try {
+    const { error } = await client.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: false }
+    });
+    if (error) throw error;
+    showEmailCodeFlow("auth-login-code-panel", "Check your inbox for a 6-digit sign-in code.");
+    document.querySelector("#auth-login-code").focus();
+  } catch (error) {
+    authStatus.textContent = error.message || "Could not send the sign-in code.";
+    authStatus.classList.add("is-error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.querySelector("#auth-verify-login-code").addEventListener("click", async () => {
+  const email = formValue("#auth-email");
+  const token = formValue("#auth-login-code");
+  const button = document.querySelector("#auth-verify-login-code");
+  if (!/^\\d{6}$/.test(token)) {
+    authStatus.textContent = "Enter the 6-digit code from your email.";
+    authStatus.classList.add("is-error");
+    return;
+  }
+  button.disabled = true;
+  authStatus.textContent = "Verifying your code…";
+  authStatus.classList.remove("is-error");
+  try {
+    const { data, error } = await client.auth.verifyOtp({ email, token, type: "email" });
+    if (error) throw error;
+    if (!data.session) throw new Error("The code was accepted but no sign-in session was returned. Please try again.");
+    await syncAuthSession(data.session);
+    showToast("You are signed in.");
+  } catch (error) {
+    authStatus.textContent = error.message || "The code could not be verified.";
+    authStatus.classList.add("is-error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.querySelector("#auth-forgot-password").addEventListener("click", async () => {
+  if (!client) return showToast(window.ajSupabaseError || "Password recovery is unavailable.");
+  const email = formValue("#auth-email");
+  if (!email) {
+    authStatus.textContent = "Enter your email address first.";
+    authStatus.classList.add("is-error");
+    document.querySelector("#auth-email").focus();
+    return;
+  }
+  const button = document.querySelector("#auth-forgot-password");
+  button.disabled = true;
+  authStatus.textContent = "Sending your password reset code…";
+  authStatus.classList.remove("is-error");
+  try {
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.href
+    });
+    if (error) throw error;
+    showEmailCodeFlow("auth-reset-panel", "Check your inbox for a 6-digit password reset code.");
+    document.querySelector("#auth-reset-code").focus();
+  } catch (error) {
+    authStatus.textContent = error.message || "Could not send a password reset code.";
+    authStatus.classList.add("is-error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.querySelector("#auth-save-password").addEventListener("click", async () => {
+  const email = formValue("#auth-email");
+  const token = formValue("#auth-reset-code");
+  const password = document.querySelector("#auth-new-password").value;
+  const button = document.querySelector("#auth-save-password");
+  if (!/^\\d{6}$/.test(token)) {
+    authStatus.textContent = "Enter the 6-digit reset code from your email.";
+    authStatus.classList.add("is-error");
+    return;
+  }
+  if (password.length < 8) {
+    authStatus.textContent = "Your new password must be at least 8 characters.";
+    authStatus.classList.add("is-error");
+    return;
+  }
+  button.disabled = true;
+  authStatus.textContent = "Verifying your code and updating your password…";
+  authStatus.classList.remove("is-error");
+  try {
+    const { error: verifyError } = await client.auth.verifyOtp({ email, token, type: "recovery" });
+    if (verifyError) throw verifyError;
+    const { error: updateError } = await client.auth.updateUser({ password });
+    if (updateError) throw updateError;
+    await client.auth.signOut();
+    document.querySelector("#auth-new-password").value = "";
+    document.querySelector("#auth-reset-code").value = "";
+    setAuthMode("signin");
+    authStatus.textContent = "Your password has been reset. Sign in with your new password.";
+  } catch (error) {
+    authStatus.textContent = error.message || "Password reset failed. Request a new code and try again.";
+    authStatus.classList.add("is-error");
+  } finally {
+    button.disabled = false;
+  }
 });
 
 googleSignInButton.addEventListener("click", async () => {
