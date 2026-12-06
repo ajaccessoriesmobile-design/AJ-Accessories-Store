@@ -941,10 +941,11 @@ h1, h2, h3, p { margin-top: 0; }
 .account-nav-button:hover { color: var(--blue-deep); }
 @media (max-width: 740px) {
   .primary-navigation .account-nav-button {
-    width: 100%;
-    min-height: 43px;
+    width: auto;
+    min-height: 0;
     padding: 11px 0;
     border-bottom: 1px solid #f0f4f6;
     font-size: 12px;
+    line-height: inherit;
   }
 }
