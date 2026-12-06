@@ -1,5 +1,4 @@
 const client = window.ajSupabase;
-const mfaGate = window.ajAuthenticatorMfa;
 const loginCard = document.querySelector("#admin-login-card");
 const dashboard = document.querySelector("#admin-dashboard");
 const loginNotice = document.querySelector("#admin-login-notice");
@@ -690,19 +689,10 @@ function bindAdminForms() {
 
 async function syncSession(session) {
   if (!session) {
-    if (mfaGate) await mfaGate.ensureVerified(null);
     setAuthenticatedView(null, false);
     return;
   }
   setAuthenticatedView(session, false);
-  if (!mfaGate) {
-    return showNotice(loginNotice, "Authenticator verification is unavailable. Reload the page and try again.", true);
-  }
-  const verified = await mfaGate.ensureVerified(session);
-  if (!verified) {
-    setAuthenticatedView(null, false);
-    return showNotice(loginNotice, "Complete authenticator verification to continue.");
-  }
   signOutButton.hidden = false;
   const { data, error } = await client.rpc("is_admin");
   if (error) {
@@ -723,7 +713,6 @@ if (!client) {
     field.disabled = true;
   });
 } else {
-  if (mfaGate) mfaGate.setOnVerified(syncSession);
   document.querySelector("#admin-login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     showNotice(loginNotice, "Signing in…");

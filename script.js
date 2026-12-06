@@ -42,7 +42,6 @@ let authMode = "signin";
 let products = [];
 let categories = [];
 const cart = new Map();
-const mfaGate = window.ajAuthenticatorMfa;
 
 function showToast(message) {
   toast.textContent = message;
@@ -498,7 +497,6 @@ function openAuthDialog(message = "") {
 
 async function syncAuthSession(session) {
   if (!session) {
-    if (mfaGate) await mfaGate.ensureVerified(null);
     currentSession = null;
     currentSessionToken = null;
     accountButton.setAttribute("aria-label", "Sign in to your account");
@@ -520,19 +518,6 @@ async function syncAuthSession(session) {
     updateCart();
   }
   if (authDialog.open) authDialog.close();
-  try {
-    if (!mfaGate) throw new Error("Authenticator verification is unavailable. Please reload and try again.");
-    if (!await mfaGate.ensureVerified(session)) {
-      cart.clear();
-      updateCart();
-      return;
-    }
-  } catch (error) {
-    cart.clear();
-    updateCart();
-    throw error;
-  }
-
   currentSession = session;
   currentSessionToken = session.access_token;
   accountButton.setAttribute("aria-label", session ? "Sign out of your account" : "Sign in to your account");
@@ -921,7 +906,6 @@ updateCheckoutPaymentUI();
 updateCart();
 
 if (client) {
-  if (mfaGate) mfaGate.setOnVerified(syncAuthSession);
   loadStoreData().catch(setStoreDataError);
   client.auth.onAuthStateChange((_event, session) => {
     window.setTimeout(() => {
