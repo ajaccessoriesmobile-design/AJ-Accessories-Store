@@ -36,11 +36,13 @@ const PAYMENT_PROOF_MAX_BYTES = 8 * 1024 * 1024;
 let activeCategory = "All";
 let toastTimeout;
 let currentSession = null;
+let currentSessionToken = null;
 let pendingProductId = null;
 let authMode = "signin";
 let products = [];
 let categories = [];
 const cart = new Map();
+const mfaGate = window.ajAuthenticatorMfa;
 
 function showToast(message) {
   toast.textContent = message;
@@ -495,16 +497,46 @@ function openAuthDialog(message = "") {
 }
 
 async function syncAuthSession(session) {
-  currentSession = session;
-  accountButton.setAttribute("aria-label", session ? "Sign out of your account" : "Sign in to your account");
-  accountButton.classList.toggle("is-authenticated", Boolean(session));
   if (!session) {
+    if (mfaGate) await mfaGate.ensureVerified(null);
+    currentSession = null;
+    currentSessionToken = null;
+    accountButton.setAttribute("aria-label", "Sign in to your account");
+    accountButton.classList.remove("is-authenticated");
     pendingProductId = null;
     cart.clear();
     updateCart();
     return;
   }
+
+  if (currentSession && currentSession.user.id === session.user.id && currentSessionToken === session.access_token) return;
+  const sameUser = currentSession?.user.id === session.user.id;
+  currentSession = null;
+  currentSessionToken = null;
+  accountButton.setAttribute("aria-label", "Sign in to your account");
+  accountButton.classList.remove("is-authenticated");
+  if (!sameUser) {
+    cart.clear();
+    updateCart();
+  }
   if (authDialog.open) authDialog.close();
+  try {
+    if (!mfaGate) throw new Error("Authenticator verification is unavailable. Please reload and try again.");
+    if (!await mfaGate.ensureVerified(session)) {
+      cart.clear();
+      updateCart();
+      return;
+    }
+  } catch (error) {
+    cart.clear();
+    updateCart();
+    throw error;
+  }
+
+  currentSession = session;
+  currentSessionToken = session.access_token;
+  accountButton.setAttribute("aria-label", session ? "Sign out of your account" : "Sign in to your account");
+  accountButton.classList.toggle("is-authenticated", Boolean(session));
   await loadCart();
   if (pendingProductId) {
     const productId = pendingProductId;
@@ -811,14 +843,16 @@ authForm.addEventListener("submit", async (event) => {
     authStatus.textContent = "Check your email to confirm your account, then sign in.";
     return;
   }
-  authDialog.close();
-  showToast(requestMode === "signup" ? "Account created." : "You are signed in.");
-  if (result.data.session) {
-    try {
-      await syncAuthSession(result.data.session);
-    } catch (error) {
-      reportStoreError("Signed in, but your bag could not be loaded.", error);
-    }
+  if (!result.data.session) {
+    authStatus.textContent = "Sign-in did not return an active session. Please try again.";
+    authStatus.classList.add("is-error");
+    return;
+  }
+  try {
+    await syncAuthSession(result.data.session);
+    if (currentSession) showToast(requestMode === "signup" ? "Account created and verified." : "You are signed in.");
+  } catch (error) {
+    reportStoreError("Sign-in verification failed.", error);
   }
 });
 
@@ -887,6 +921,7 @@ updateCheckoutPaymentUI();
 updateCart();
 
 if (client) {
+  if (mfaGate) mfaGate.setOnVerified(syncAuthSession);
   loadStoreData().catch(setStoreDataError);
   client.auth.onAuthStateChange((_event, session) => {
     window.setTimeout(() => {

@@ -9,10 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9c17837">
+  <link rel="stylesheet" href="style.css?v=auth-mfa-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-client.js" defer></script>
-  <script src="script.js?v=9c17837" defer></script>
+  <script src="auth-mfa.js?v=1" defer></script>
+  <script src="script.js?v=auth-mfa-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -366,6 +367,27 @@
       <p class="dialog-status" id="auth-status" role="status" aria-live="polite"></p>
       <button class="button button-primary dialog-submit" id="auth-submit" type="submit">Sign in</button>
       <button class="dialog-switch" id="auth-switch" type="button">New here? Create an account</button>
+    </form>
+  </dialog>
+
+  <dialog class="store-dialog mfa-dialog" id="mfa-dialog" aria-labelledby="mfa-title" aria-describedby="mfa-description">
+    <form class="dialog-card" id="mfa-form">
+      <p class="eyebrow">AJ ACCESSORIES · ACCOUNT SECURITY</p>
+      <h2 id="mfa-title">Verify your sign-in</h2>
+      <p class="dialog-description" id="mfa-description">Enter the code from your authenticator app to continue.</p>
+      <p class="mfa-recovery">Lost access to your authenticator? <a href="mailto:a.jaccessoriesmobile@gmail.com">Contact AJ Accessories support</a>.</p>
+      <div class="mfa-enrollment" id="mfa-enrollment" hidden>
+        <p>Scan this QR code using an authenticator app, such as Google Authenticator or Microsoft Authenticator.</p>
+        <img id="mfa-qr-code" class="mfa-qr-code" alt="Authenticator setup QR code">
+        <p class="mfa-secret-label">Can't scan it? Enter this setup key in your app:</p>
+        <code class="mfa-secret" id="mfa-secret"></code>
+      </div>
+      <label for="mfa-code">6-digit authenticator code</label>
+      <input id="mfa-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+      <p class="dialog-status" id="mfa-status" role="status" aria-live="polite"></p>
+      <button class="button button-primary dialog-submit" id="mfa-submit" type="submit">Verify and continue</button>
+      <button class="button button-outline mfa-retry" id="mfa-retry" type="button" hidden>Try again</button>
+      <button class="button button-outline mfa-cancel" id="mfa-cancel" type="button">Cancel and sign out</button>
     </form>
   </dialog>
 

@@ -627,6 +627,8 @@ h1, h2, h3, p { margin-top: 0; }
 .dialog-card .eyebrow { margin-bottom: 8px; }
 .dialog-card h2 { margin: 0; font: 650 29px/1.2 var(--font-display); letter-spacing: -.05em; }
 .dialog-description { margin: 9px 0 20px; color: #647d8e; font-size: 12px; line-height: 1.7; }
+.mfa-recovery { margin: -12px 0 15px; color: #647d8e; font-size: 10px; line-height: 1.6; }
+.mfa-recovery a { color: #287ba8; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .dialog-card label { margin: 13px 0 5px; color: #36566d; font-size: 11px; font-weight: 700; }
 .dialog-card input, .dialog-card textarea { width: 100%; min-width: 0; padding: 11px 12px; color: var(--ink); background: rgba(255,255,255,.9); border: 1px solid #d5e7f2; border-radius: 4px; outline: 0; font-size: 13px; }
 .dialog-card input:focus, .dialog-card textarea:focus { border-color: #58b4e8; box-shadow: 0 0 0 3px rgba(76,174,231,.12); }
@@ -642,6 +644,15 @@ h1, h2, h3, p { margin-top: 0; }
 .dialog-status { min-height: 17px; margin: 11px 0 0; color: #4a748d; font-size: 11px; }
 .dialog-status.is-error, .admin-notice.is-error { color: #a53d50; }
 .field-optional { color: #8b9eaa; font-size: 10px; font-weight: 400; }
+.mfa-dialog { width: min(480px, calc(100% - 30px)); }
+.mfa-dialog .dialog-card { gap: 2px; }
+.mfa-enrollment { margin: 2px 0 8px; padding: 15px; background: rgba(232,246,255,.72); border: 1px solid #d5eaf6; border-radius: 8px; }
+.mfa-enrollment p { margin: 0; color: #526e81; font-size: 11px; line-height: 1.65; }
+.mfa-qr-code { width: 168px; height: 168px; margin: 14px auto; padding: 8px; background: #fff; border: 1px solid #dcebf5; border-radius: 7px; }
+.mfa-secret-label { margin-top: 12px !important; }
+.mfa-secret { display: block; margin-top: 7px; padding: 9px; overflow-wrap: anywhere; color: #153c56; background: #fff; border: 1px solid #dcebf5; border-radius: 5px; font-size: 11px; letter-spacing: .08em; }
+#mfa-code { text-align: center; font-size: 19px; font-weight: 700; letter-spacing: .35em; }
+.mfa-retry, .mfa-cancel { width: 100%; margin-top: 8px; }
 
 .admin-body { min-height: 100vh; background: radial-gradient(ellipse at 86% 9%, rgba(84,186,255,.14), transparent 28%), #f5faff; }
 .admin-header { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px max(24px, calc((100vw - 1200px) / 2)); background: rgba(255,255,255,.86); border-bottom: 1px solid #deedf7; box-shadow: 0 5px 25px rgba(24,78,111,.04); }

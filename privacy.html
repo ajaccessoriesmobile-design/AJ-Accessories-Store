@@ -38,6 +38,7 @@
         <li><strong>Order and delivery details:</strong> the name, phone number and delivery address you submit, plus the products, quantities, prices, order status and payment method associated with your order.</li>
         <li><strong>Manual-transfer details:</strong> if you choose online bank or wallet transfer, the optional transaction reference and the payment screenshot you upload are associated with your order. The screenshot is stored in a private storage bucket and may be accessed by you and authorized store administrators for payment review.</li>
         <li><strong>Google sign-in:</strong> if you choose Google sign-in, Google and Supabase process the information needed to authenticate you, which may include account identifiers and profile information returned by Google.</li>
+        <li><strong>Authenticator security:</strong> if you set up additional sign-in security, Supabase Auth stores and verifies your authenticator factor. Your authenticator app generates the time-based codes; AJ Accessories does not store those codes.</li>
       </ul>
 
       <h2>How information is used</h2>
@@ -48,7 +49,7 @@
       <p>The newsletter form is a demo and is not connected to a mailing list. Submitting it only displays a confirmation in the page; the email address is not sent to or stored by the store through that form.</p>
 
       <h2>Service providers and access</h2>
-      <p>Supabase provides the storefront’s authentication, database and file storage. Google is involved if you choose Google sign-in after it is enabled. The site also loads its Supabase client library from jsDelivr and web fonts from Google Fonts; those providers may receive technical request information when your browser loads those resources. The storefront is hosted on GitHub Pages, which may process technical information needed to serve the site. Each provider handles information under its own privacy terms.</p>
+      <p>Supabase provides the storefront’s authentication, including authenticator-factor verification, database and file storage. Google is involved if you choose Google sign-in after it is enabled. The site also loads its Supabase client library from jsDelivr and web fonts from Google Fonts; those providers may receive technical request information when your browser loads those resources. The storefront is hosted on GitHub Pages, which may process technical information needed to serve the site. Each provider handles information under its own privacy terms.</p>
       <p>Store administrators can access customer and order information needed to manage orders and review manual payments. The application’s database policies restrict customer account, cart and order records to their owner and authorized administrators.</p>
 
       <h2>Browser storage</h2>

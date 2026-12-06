@@ -1,16 +1,18 @@
 # AJ Accessories
 
-Static storefront with Supabase email/password and Google sign-in, a user-owned cart, order placement, and a role-protected administration page.
+Static storefront with Supabase email/password and Google sign-in, authenticator-app MFA, a user-owned cart, order placement, and a role-protected administration page.
 
 ## Supabase setup
 
 1. In `supabase-client.js`, replace `YOUR_PROJECT_ID` and `YOUR_SUPABASE_PUBLISHABLE_KEY` with the project URL and publishable (browser-safe) key from Supabase Project Settings → API.
-2. In the Supabase SQL Editor, run `supabase/schema.sql`, then run `supabase/payment-tracking-upgrade.sql`, `supabase/cod-payment-status-upgrade.sql`, and `supabase/payment-qr-storage.sql` in that order. If the original schema has already been applied, run the upgrade files in that order.
+2. In the Supabase SQL Editor, run `supabase/schema.sql`, then run `supabase/payment-tracking-upgrade.sql`, `supabase/cod-payment-status-upgrade.sql`, `supabase/payment-qr-storage.sql`, and `supabase/auth-mfa-upgrade.sql` in that order. If the original schema has already been applied, run the upgrade files in that order.
 3. Configure Supabase Auth email confirmation and allowed redirect URLs for your Live Server address and deployed site. The email/password form accepts Gmail addresses; Google sign-in also requires enabling the Google provider in Supabase Auth and configuring its OAuth client ID and secret. Add the Supabase callback URL shown in the provider settings to your Google OAuth client's authorized redirect URIs.
 4. Open the storefront through Live Server (or your web host), create an account, and confirm its email. Do not open `index.html` directly with a `file://` URL; Supabase sign-in requires an HTTP origin.
 5. In `supabase/bootstrap-admin.sql`, replace `REPLACE_WITH_ADMIN_EMAIL` with that confirmed account's email and run the file manually in the Supabase SQL Editor.
 6. Visit `admin.html` and sign in with that account.
 7. In Products & categories, set confirmed PKR prices, stock, categories, and image URLs before customers can add items or place orders.
+
+Authenticator-app MFA is required for customer and administrator sessions. Each account enrolls an authenticator app once, then enters a current six-digit code after each new sign-in. Deploy `auth-mfa.js` before applying `supabase/auth-mfa-upgrade.sql`; the migration enforces AAL2 in database policies and order creation, so existing sessions must complete MFA before accessing private data.
 
 The browser uses only the Supabase publishable key. Never put a `service_role` key in this project. Row Level Security in `supabase/schema.sql` protects customer data and reserves administrator operations for users manually added to `admin_users`.
 
