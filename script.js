@@ -903,7 +903,7 @@ document.querySelector("#auth-verify-login-code").addEventListener("click", asyn
   const email = formValue("#auth-email");
   const token = formValue("#auth-login-code");
   const button = document.querySelector("#auth-verify-login-code");
-  if (!/^\\d{6}$/.test(token)) {
+  if (!/^\d{6}$/.test(token)) {
     authStatus.textContent = "Enter the 6-digit code from your email.";
     authStatus.classList.add("is-error");
     return;
@@ -958,7 +958,7 @@ document.querySelector("#auth-save-password").addEventListener("click", async ()
   const token = formValue("#auth-reset-code");
   const password = document.querySelector("#auth-new-password").value;
   const button = document.querySelector("#auth-save-password");
-  if (!/^\\d{6}$/.test(token)) {
+  if (!/^\d{6}$/.test(token)) {
     authStatus.textContent = "Enter the 6-digit reset code from your email.";
     authStatus.classList.add("is-error");
     return;
