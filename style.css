@@ -961,3 +961,10 @@ h1, h2, h3, p { margin-top: 0; }
     display: none;
   }
 }
+
+/* Email-code login and password recovery */
+.auth-extra-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: 5px; }
+.auth-extra-actions .dialog-switch { margin-top: 4px; }
+.auth-code-panel { display: grid; gap: 8px; margin-top: 12px; padding: 14px; border: 1px solid #dceaf2; border-radius: 8px; background: #f7fbfe; }
+.auth-code-panel[hidden], .auth-extra-actions[hidden] { display: none; }
+.auth-code-panel input { width: 100%; }
