@@ -34,7 +34,7 @@ This free address uses GitHub's domain. A custom `.com` or `.pk` address require
 - Configure the account name, bank or wallet, account number, upload a QR image, and set checkout instructions shown to customers.
 - Review online-payment screenshots and approve or reject transfers.
 
-Customers choose cash on delivery or online payment at checkout. Online orders require a receipt screenshot stored in the private `payment-proofs` bucket. Customers can open **Orders** in the storefront to see their items and payment status. The site does not display delivery locations or tracking milestones.
+Customers choose cash on delivery or online payment at checkout. Online orders require a receipt screenshot stored in the private `payment-proofs` bucket and remain under review until an administrator approves or rejects the payment. Customers can open **Orders** in the storefront to see their items and payment status; approved or rejected online payments link to separate outcome pages, which verify the order status for the signed-in customer. Pending payments are never presented as approved. The site does not display delivery locations or tracking milestones.
 
 Product images are managed with image URLs. Customer authentication credentials are not exposed in the dashboard. Account role changes must be done manually in Supabase.
 

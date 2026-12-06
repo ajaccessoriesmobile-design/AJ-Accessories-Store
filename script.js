@@ -558,6 +558,14 @@ function renderCustomerOrder(order, items) {
   });
 
   card.append(heading, summary, payment, itemList);
+  if (order.payment_method === "manual_online" && ["approved", "rejected"].includes(order.payment_status)) {
+    const resultLink = document.createElement("a");
+    const resultPage = order.payment_status === "approved" ? "payment-success.html" : "payment-issue.html";
+    resultLink.className = "button button-outline customer-payment-result";
+    resultLink.href = `${resultPage}?order_id=${encodeURIComponent(order.id)}`;
+    resultLink.textContent = order.payment_status === "approved" ? "View payment confirmation" : "View payment update";
+    card.append(resultLink);
+  }
   return card;
 }
 
@@ -648,7 +656,10 @@ async function submitOrder(event) {
     document.querySelector("#checkout-form").reset();
     updateCheckoutPaymentUI();
     status.textContent = "";
-    showToast(`Order ${String(data).slice(0, 8).toUpperCase()} placed. You can follow its progress in My orders.`);
+    const orderNumber = String(data).slice(0, 8).toUpperCase();
+    showToast(paymentMethod === "manual_online"
+      ? `Order ${orderNumber} received. Payment is pending review.`
+      : `Order ${orderNumber} placed. Thank you!`);
     await loadCart().catch((error) => reportStoreError("Order placed, but your bag could not refresh.", error));
     openMyOrders();
   } catch (error) {

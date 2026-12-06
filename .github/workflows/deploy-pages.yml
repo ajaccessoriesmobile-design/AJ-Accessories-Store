@@ -31,7 +31,7 @@ jobs:
       - name: Prepare website files
         run: |
           mkdir -p _site
-          cp index.html admin.html privacy.html googlea534f538cf3e3fcd.html style.css script.js admin.js supabase-client.js founder-photo.jpeg _site/
+          cp index.html admin.html privacy.html payment-success.html payment-issue.html googlea534f538cf3e3fcd.html style.css script.js payment-status.js admin.js supabase-client.js founder-photo.jpeg _site/
           if [ ! -s "_site/googlea534f538cf3e3fcd.html" ]; then
             echo "Google Search Console verification file is missing from the Pages bundle." >&2
             exit 1

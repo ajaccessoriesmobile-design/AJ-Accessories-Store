@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f9ff">
+  <meta name="description" content="Your AJ Accessories payment update.">
+  <title>Payment update | AJ Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9c17837">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-client.js" defer></script>
+  <script src="payment-status.js?v=1" defer></script>
+</head>
+<body class="payment-result-body">
+  <a class="brand payment-result-brand" href="index.html" aria-label="AJ Accessories home">
+    <span class="brand-mark">AJ<span>.</span></span>
+    <span class="brand-name">ACCESSORIES</span>
+  </a>
+  <main class="payment-result-shell" id="payment-result" data-state="checking">
+    <section class="payment-result-card" aria-labelledby="payment-result-title">
+      <span class="payment-result-icon" id="payment-result-icon" aria-hidden="true">…</span>
+      <p class="eyebrow" id="payment-result-eyebrow">ORDER UPDATE</p>
+      <h1 id="payment-result-title">Checking your payment…</h1>
+      <p class="payment-result-message" id="payment-result-message" role="status" aria-live="polite">Please wait while we confirm your order status.</p>
+      <p class="payment-result-order" id="payment-result-order" hidden>Order <strong id="payment-result-order-number"></strong></p>
+      <div class="payment-result-actions">
+        <a class="button button-primary" href="index.html">Return to AJ Accessories</a>
+      </div>
+      <p class="payment-result-help" id="payment-result-help">To review this order later, sign in and open Orders in the storefront.</p>
+    </section>
+  </main>
+</body>
+</html>
