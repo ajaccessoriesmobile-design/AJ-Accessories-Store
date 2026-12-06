@@ -43,3 +43,8 @@ Product images are managed with image URLs. Customer authentication credentials 
 ## Local development
 
 Serve the project root using VS Code Live Server or another static web server, then use the HTTP address it provides (for example, `http://127.0.0.1:5500/`). The Supabase JavaScript client is loaded from jsDelivr; no build step or paid framework is required. Supabase requests time out after 20 seconds and display an error instead of leaving the form stuck. If sign-up times out, check the browser console/network panel and the project's Supabase Auth email-provider and redirect settings.
+
+
+## Email-code sign-in and password recovery
+
+The storefront supports passwordless email-code sign-in for existing confirmed accounts and 6-digit email-code password recovery. In Supabase Dashboard → Authentication → Email Templates, configure the **Magic Link** template to display the one-time code using `{{ .Token }}` (rather than only a confirmation URL), and configure the **Reset Password** template to display `{{ .Token }}` as well. Keep the email address and code visible in each message. Test delivery and spam filtering before enabling this for customers. The existing email/password and Google sign-in methods remain available. Password recovery updates the account password after the recovery code is verified.

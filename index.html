@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=mobile-login-menu-2">
+  <link rel="stylesheet" href="style.css?v=email-code-auth-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-client.js" defer></script>
-  <script src="script.js?v=auth-no-mfa-1" defer></script>
+  <script src="script.js?v=email-code-auth-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -362,8 +362,25 @@
       <div class="auth-divider"><span>or use email and password</span></div>
       <label for="auth-email">Email address</label>
       <input id="auth-email" name="email" type="email" autocomplete="email" required>
-      <label for="auth-password">Password</label>
+      <label for="auth-password" id="auth-password-label">Password</label>
       <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+      <div class="auth-extra-actions" id="auth-extra-actions">
+        <button class="dialog-switch" id="auth-forgot-password" type="button">Forgot password?</button>
+        <button class="dialog-switch" id="auth-email-code" type="button">Sign in with an email code</button>
+      </div>
+      <section class="auth-code-panel" id="auth-login-code-panel" hidden>
+        <label for="auth-login-code">6-digit email code</label>
+        <input id="auth-login-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+        <button class="button button-primary dialog-submit" id="auth-verify-login-code" type="button">Verify code and sign in</button>
+      </section>
+      <section class="auth-code-panel" id="auth-reset-panel" hidden>
+        <p class="dialog-description">Enter the 6-digit code sent to your email and choose a new password.</p>
+        <label for="auth-reset-code">6-digit reset code</label>
+        <input id="auth-reset-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+        <label for="auth-new-password">New password</label>
+        <input id="auth-new-password" type="password" autocomplete="new-password" minlength="8">
+        <button class="button button-primary dialog-submit" id="auth-save-password" type="button">Verify code and reset password</button>
+      </section>
       <p class="dialog-status" id="auth-status" role="status" aria-live="polite"></p>
       <button class="button button-primary dialog-submit" id="auth-submit" type="submit">Sign in</button>
       <button class="dialog-switch" id="auth-switch" type="button">New here? Create an account</button>
