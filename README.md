@@ -12,7 +12,7 @@ Static storefront with Supabase email/password and Google sign-in, a user-owned 
 6. Visit `admin.html` and sign in with that account.
 7. In Products & categories, set confirmed PKR prices, stock, categories, and image URLs before customers can add items or place orders.
 
-Authenticator-app MFA is not required. Customers and administrators sign in with their normal configured provider. Email confirmation remains controlled separately by Supabase Auth settings. If MFA was enabled in the Supabase Dashboard as a project-wide authentication requirement, set the assurance requirement to AAL1 / no additional factor there as well; this code change removes the app's MFA challenge and the database AAL2 checks.
+Authenticator-app MFA is not required by this application. Customers and administrators sign in with their normal configured provider. Email confirmation remains controlled separately by Supabase Auth settings. Supabase's MFA APIs being available does not by itself require users to complete MFA; this application no longer enrolls, challenges, verifies, or enforces a second factor. If you separately configured a custom MFA enforcement rule or restrictive AAL2 policy outside this repository, disable that rule too.
 
 The browser uses only the Supabase publishable key. Never put a `service_role` key in this project. Row Level Security in `supabase/schema.sql` protects customer data and reserves administrator operations for users manually added to `admin_users`.
 
