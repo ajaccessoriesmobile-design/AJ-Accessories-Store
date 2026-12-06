@@ -487,6 +487,8 @@ function setAuthMode(mode) {
   document.querySelector("#auth-submit").hidden = false;
   document.querySelector("#auth-switch").hidden = false;
   document.querySelector("#auth-extra-actions").hidden = isSignup;
+  document.querySelector(".google-signin-button").hidden = false;
+  document.querySelector(".auth-divider").hidden = false;
   document.querySelector("#auth-login-code-panel").hidden = true;
   document.querySelector("#auth-reset-panel").hidden = true;
   authStatus.textContent = "";
@@ -864,6 +866,8 @@ function showEmailCodeFlow(panelId, statusMessage) {
   document.querySelector("#auth-submit").hidden = true;
   document.querySelector("#auth-switch").hidden = true;
   document.querySelector("#auth-extra-actions").hidden = true;
+  document.querySelector(".google-signin-button").hidden = true;
+  document.querySelector(".auth-divider").hidden = true;
   document.querySelector("#auth-login-code-panel").hidden = panelId !== "auth-login-code-panel";
   document.querySelector("#auth-reset-panel").hidden = panelId !== "auth-reset-panel";
   authStatus.textContent = statusMessage;
@@ -936,17 +940,15 @@ document.querySelector("#auth-forgot-password").addEventListener("click", async 
   }
   const button = document.querySelector("#auth-forgot-password");
   button.disabled = true;
-  authStatus.textContent = "Sending your password reset code…";
+  authStatus.textContent = "Sending your password reset link…";
   authStatus.classList.remove("is-error");
   try {
-    const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.href
-    });
+    const redirectTo = new URL(window.location.pathname, window.location.origin).href;
+    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
     if (error) throw error;
-    showEmailCodeFlow("auth-reset-panel", "Check your inbox for a 6-digit password reset code.");
-    document.querySelector("#auth-reset-code").focus();
+    authStatus.textContent = "If an account exists for that email, a password reset link has been sent. Open it on this device to choose a new password.";
   } catch (error) {
-    authStatus.textContent = error.message || "Could not send a password reset code.";
+    authStatus.textContent = error.message || "Could not send a password reset link.";
     authStatus.classList.add("is-error");
   } finally {
     button.disabled = false;
@@ -954,35 +956,25 @@ document.querySelector("#auth-forgot-password").addEventListener("click", async 
 });
 
 document.querySelector("#auth-save-password").addEventListener("click", async () => {
-  const email = formValue("#auth-email");
-  const token = formValue("#auth-reset-code");
   const password = document.querySelector("#auth-new-password").value;
   const button = document.querySelector("#auth-save-password");
-  if (!/^\d{6}$/.test(token)) {
-    authStatus.textContent = "Enter the 6-digit reset code from your email.";
-    authStatus.classList.add("is-error");
-    return;
-  }
   if (password.length < 8) {
     authStatus.textContent = "Your new password must be at least 8 characters.";
     authStatus.classList.add("is-error");
     return;
   }
   button.disabled = true;
-  authStatus.textContent = "Verifying your code and updating your password…";
+  authStatus.textContent = "Updating your password…";
   authStatus.classList.remove("is-error");
   try {
-    const { error: verifyError } = await client.auth.verifyOtp({ email, token, type: "recovery" });
-    if (verifyError) throw verifyError;
-    const { error: updateError } = await client.auth.updateUser({ password });
-    if (updateError) throw updateError;
+    const { error } = await client.auth.updateUser({ password });
+    if (error) throw error;
     await client.auth.signOut();
     document.querySelector("#auth-new-password").value = "";
-    document.querySelector("#auth-reset-code").value = "";
     setAuthMode("signin");
     authStatus.textContent = "Your password has been reset. Sign in with your new password.";
   } catch (error) {
-    authStatus.textContent = error.message || "Password reset failed. Request a new code and try again.";
+    authStatus.textContent = error.message || "Password reset failed. Open a fresh reset link and try again.";
     authStatus.classList.add("is-error");
   } finally {
     button.disabled = false;
@@ -1051,9 +1043,18 @@ updateCart();
 
 if (client) {
   loadStoreData().catch(setStoreDataError);
-  client.auth.onAuthStateChange((_event, session) => {
+  client.auth.onAuthStateChange((event, session) => {
     window.setTimeout(() => {
-      syncAuthSession(session).catch((error) => reportStoreError("Could not load your account.", error));
+      syncAuthSession(session).then(() => {
+        if (event === "PASSWORD_RECOVERY") {
+          setAuthMode("signin");
+          document.querySelector("#auth-title").textContent = "Choose a new password";
+          document.querySelector("#auth-description").textContent = "Your reset link is verified. Set a new password to finish recovering your account.";
+          showEmailCodeFlow("auth-reset-panel", "Enter a new password below.");
+          authDialog.showModal();
+          document.querySelector("#auth-new-password").focus();
+        }
+      }).catch((error) => reportStoreError("Could not load your account.", error));
     }, 0);
   });
   client.auth.getSession().then(({ data, error }) => {
